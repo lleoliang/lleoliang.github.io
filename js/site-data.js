@@ -16,6 +16,9 @@
      blurb     - the description paragraph on Featured/timeline cards.
                  Raw HTML — the leading <em>…</em> hook is intentional.
      img       - thumbnail path, only required when featured: true
+     ogImage   - optional link-preview image (Open Graph), only when it
+                 should differ from `img` (e.g. a cropped title card
+                 instead of the Featured grid's full-page thumbnail)
      featured  - true to show this project in the projects.html Featured section
      hidden    - true to hide this project everywhere (nav, Featured, timeline) —
                  use for "coming soon" placeholders that aren't ready to show
@@ -37,6 +40,7 @@ var SITE_DATA = {
       sub: "Applied Math · Blog",
       featured: true,
       img: "images/tesla-pin/paper-page1.jpg",
+      ogImage: "images/tesla-pin/paper-title.png",
       blurb: "This 31-page paper presents a method to crack Tesla's moving-keypad security feature. Formally, this paper introduces an application of morphological openings to identifying geometric patterns in an observation set."
     },
 

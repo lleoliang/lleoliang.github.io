@@ -37,6 +37,11 @@
   var TEACHINGS = SITE_DATA.TEACHINGS;
   var MUSIC = SITE_DATA.MUSIC;
 
+  // Absolute origin, needed because Open Graph tags (used for link previews
+  // in iMessage, Slack, etc.) require an absolute image URL — a relative
+  // path works for the browser but not for an external crawler.
+  var SITE_URL = "https://leoliang.github.io/";
+
   function escapeHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -67,9 +72,31 @@
       var projectCss = this.hasAttribute("data-project-css")
         ? '\n  <link rel="stylesheet" href="' + base + 'css/project.css">'
         : "";
+
+      // Open Graph tags for link previews (iMessage, Slack, etc.). A
+      // matching PROJECTS entry (by filename, same lookup as proj-date/
+      // proj-sub) supplies its own title/description/image; otherwise
+      // fall back to the page's own <title>/<meta description> and a
+      // generic site image.
+      var file = location.pathname.split("/").pop();
+      var match = PROJECTS.filter(function (p) {
+        return p.href.split("/").pop() === file;
+      })[0];
+      var ogTitle = match ? match.title : document.title;
+      var descEl = document.querySelector('meta[name="description"]');
+      var ogDesc = match ? match.blurb.replace(/<[^>]+>/g, "") : (descEl ? descEl.content : "");
+      var ogImage = SITE_URL + (match && (match.ogImage || match.img) ? (match.ogImage || match.img) : "images/profile/headshot.PNG");
+      var ogUrl = SITE_URL.replace(/\/$/, "") + location.pathname;
+      var og =
+        '\n  <meta property="og:title" content="' + escapeHtml(ogTitle) + '">' +
+        '\n  <meta property="og:description" content="' + escapeHtml(ogDesc) + '">' +
+        '\n  <meta property="og:image" content="' + ogImage + '">' +
+        '\n  <meta property="og:url" content="' + ogUrl + '">' +
+        '\n  <meta name="twitter:card" content="summary_large_image">';
+
       return (
         '<link rel="icon" type="image/png" href="' + base + 'favicon.png">\n' +
-        '  <link rel="stylesheet" href="' + base + 'css/styles.css">' + projectCss
+        '  <link rel="stylesheet" href="' + base + 'css/styles.css">' + projectCss + og
       );
     },
 

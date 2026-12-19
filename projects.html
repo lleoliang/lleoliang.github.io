@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leo Liang | Projects</title>
   <meta name="description" content="Project timeline by Leo Liang.">
+  <script src="js/site-data.js"></script>
   <script src="js/components.js" data-component="head" data-project-css></script>
 </head>
 <body>
@@ -14,34 +15,10 @@
 
     <a class="proj-back" href="index.html#about">← Home</a>
 
-    <section class="proj-hero">
-      <h2 class="proj-title">🏆 Featured</h2>
+    <section id="featured" class="proj-hero">
+      <h2 class="proj-title">Featured</h2>
       <div class="feat-grid">
-        <article class="feat-card">
-          <a class="feat-media" href="projects/cvor.html" tabindex="-1" aria-hidden="true">
-            <img src="images/cvor/cvor-featured.jpg" alt="" loading="lazy">
-          </a>
-          <div class="feat-body">
-            <div class="tl-date">January 2026 – Present</div>
-            <h4 class="tl-title"><a href="projects/cvor.html">Cross-View Object Registration (CVOR)</a></h4>
-            <p class="tl-sub">CV · AR · Python · C++</p>
-            <p class="tl-text"><em>How can we see through walls?</em> CVOR is an augmented-reality system that gives you the ability to see through walls.</p>
-            <a class="tl-link" href="projects/cvor.html">Read more →</a>
-          </div>
-        </article>
-
-        <article class="feat-card">
-          <a class="feat-media" href="projects/simulation-calibration.html" tabindex="-1" aria-hidden="true">
-            <img src="images/agv/agv-featured.jpg" alt="" loading="lazy">
-          </a>
-          <div class="feat-body">
-            <div class="tl-date">June – August 2025</div>
-            <h4 class="tl-title"><a href="projects/simulation-calibration.html">Simulation Calibration for Autonomous Vehicles</a></h4>
-            <p class="tl-sub">R&amp;D · ML · Python</p>
-            <p class="tl-text"><em>How can we ensure autonomous vehicles don't crash into things?</em> This research reduces prediction error for autonomous vehicles by calibrating the parameters of their simulation models.</p>
-            <a class="tl-link" href="projects/simulation-calibration.html">Read more →</a>
-          </div>
-        </article>
+        <script src="js/components.js" data-component="projects-featured"></script>
       </div>
     </section>
 
@@ -51,85 +28,7 @@
     </section>
 
     <div class="timeline" aria-label="Projects timeline">
-
-      <!-- item 1 (right) -->
-      <article class="tl-item right">
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-date">January 2026 – Present</div>
-          <h4 class="tl-title"><a href="projects/cvor.html">Cross-View Object Registration (CVOR)</a></h4>
-          <p class="tl-sub">CV · AR · Python · C++</p>
-          <p class="tl-text"><em>How can we see through walls?</em> CVOR is an augmented-reality system that gives you the ability to see through walls. It takes detections from a remote camera and overlays them as
-            spatially registered 3D objects in the wearer’s view.</p>
-          <a class="tl-link" href="projects/cvor.html">Read more →</a>
-        </div>
-      </article>
-
-      <!-- item 2, hidden for now (Claude Secretary is still a placeholder, not ready to show):
-      <article class="tl-item left">
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-date">July 2026</div>
-          <h4 class="tl-title"><a href="projects/claude-secretary.html">Claude Secretary</a></h4>
-          <p class="tl-sub">System Design · Prompt Eng.</p>
-          <p class="tl-text"><em>How can I have a secretary that schedules all my chores and errands?</em> Secretary is a Claude plug-in that utilizes Dynamic Memory (see project below) to remember user preferences and optimally schedule personal tasks.</p>
-          <a class="tl-link" href="projects/claude-secretary.html">Read more →</a>
-        </div>
-      </article>
-      -->
-
-      <!-- item 3 (left) -->
-      <article class="tl-item left">
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-date">May 2026 – Present</div>
-          <h4 class="tl-title"><a href="projects/dynamic-memory-for-claude.html">Dynamic Memory for Claude</a></h4>
-          <p class="tl-sub">Claude Skill · Prompt Eng.</p>
-          <p class="tl-text"><em>How can Claude remember context across conversations?</em> Dynamic Memory is a Claude Skill that gives Claude persistent, on-disk memory — decoding personal shorthand and recalling preferences, contacts, and projects it's been told about, indexed for fast lookup.</p>
-          <a class="tl-link" href="projects/dynamic-memory-for-claude.html">Read more →</a>
-        </div>
-      </article>
-
-      <!-- item 4 (right) -->
-      <article class="tl-item right">
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-date">December 2025</div>
-          <h4 class="tl-title"><a href="projects/price-matching.html">Store Price-Matching Algorithm</a></h4>
-          <p class="tl-sub">Python · ML · Data Analysis</p>
-          <p class="tl-text"><em>How can we know when two products from different stores are the same item?</em> When price-matching, businesses need to match their products with their competitors. However, this
-            is not trivial as product names, brands, and size differ for similar products. Here I developd a heuristic with optimized semantic matching.</p>
-          <a class="tl-link" href="projects/price-matching.html">Read more →</a>
-        </div>
-      </article>
-
-      <!-- item 6 (left) -->
-      <article class="tl-item left">
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-date">October – December 2025</div>
-          <h4 class="tl-title"><a href="projects/meme-stock-dl.html">Meme Stock Surge Prediction</a></h4>
-          <p class="tl-sub">Python · Deep Learning · NLP</p>
-          <p class="tl-text"><em>Can social media chatter predict the next meme-stock surge?</em> A multi-modal deep learning model that predicts meme-stock surges from Stocktwits signals — using an LSTM/Transformer encoder with attention to learn from social volume, sentiment, and posting velocity, then backtests the strategy with realistic trading costs.</p>
-          <a class="tl-link" href="projects/meme-stock-dl.html">Read more →</a>
-        </div>
-      </article>
-
-      <!-- item 5 (right) -->
-      <article class="tl-item right">
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-date">June – August 2025</div>
-          <h4 class="tl-title"><a href="projects/simulation-calibration.html">Simulation Calibration for Autonomous Vehicles</a></h4>
-          <p class="tl-sub">R&D · ML · Python</p>
-          <p class="tl-text"><em>How can we ensure autonomous vehicles don't crash into things?</em> This research reduces prediction error for autonomous vehicles by calibrating the parameters of their simulation models.
-          </p>
-          <a class="tl-link" href="projects/simulation-calibration.html">Read more →</a>
-        </div>
-      </article>
-
-      <!-- add more items by copying one of the blocks above -->
-
+      <script src="js/components.js" data-component="projects-timeline"></script>
     </div>
 
   </main>

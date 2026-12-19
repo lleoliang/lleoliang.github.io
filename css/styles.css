@@ -541,45 +541,23 @@ section{
 }
 
 /* ===== Learn More links ===== */
-.learn-more-row{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1rem;
-}
-.learn-more-row h3{
-  margin: 0;
-  font-size: 2.5rem;
-}
-.branch-links{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-}
+/* Inline sentence-style nav under the bio, instead of a separate section —
+   links read at body-text size so the sentence stays on a few lines. */
+.learn-more-inline{ margin-top: 1.25rem; }
 .branch-link{
   color: var(--text);
   text-decoration: none;
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: 700;
   border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
 }
 .branch-link:hover{
-  color: var(--text);
   border-bottom-color: var(--text);
-}
-
-@media (max-width: 700px){
-  .learn-more-row h3{ font-size: 2rem; }
-  .branch-link{ font-size: 1.5rem; }
 }
 
 /* mobile: stack into one column with line on the left */
 @media (max-width: 900px){
   .timeline::before{
-    left: 10px;
+    left: 16px;
     transform: none;
   }
 

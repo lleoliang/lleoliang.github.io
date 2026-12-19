@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leo Liang | Cracking Tesla's PIN to Drive</title>
+  <meta name="description" content="A smudge-attack algorithm that recovers Tesla PIN-to-Drive codes from accumulated fingerprint smudges, using restricted morphological openings.">
+  <script src="../js/site-data.js"></script>
+  <script src="../js/components.js" data-component="head" data-project-css></script>
+</head>
+<body>
+  <script src="../js/components.js" data-component="header"></script>
+
+  <main class="wrapper">
+
+    <a class="proj-back" href="../projects.html">← Projects</a>
+
+    <section class="proj-hero">
+      <script src="../js/components.js" data-component="proj-date"></script>
+      <h2 class="proj-title">Cracking Tesla's PIN to Drive</h2>
+      <script src="../js/components.js" data-component="proj-sub"></script>
+      <a class="tl-link tl-link--lg" href="../images/tesla-pin/Liang-Leo-Cracking-Teslas-PIN-to-Drive.pdf">Read the full preprint (PDF) →</a><br>
+      <!-- Once the Medium post is live, fill in its URL and uncomment:
+      <a class="tl-link tl-link--lg" href="MEDIUM_POST_URL">Read on Medium →</a>
+      -->
+    </section>
+
+     <p>Over the last three months, I've spent my evenings after work figuring out how to crack Tesla's PIN-to-Drive feature. Finally, after many weekends scribbling away amongst the rustling waves of the Palos Verdes Peninsula, I did it&mdash;with math.</p>
+
+    <figure class="proj-figure proj-figure--narrow-lg">
+      <a href="../images/tesla-pin/Liang-Leo-Cracking-Teslas-PIN-to-Drive.pdf">
+        <img class="proj-img" src="../images/tesla-pin/paper-title.png" alt="Preprint title, subtitle, author, and date">
+      </a>
+      <figcaption class="proj-caption">Cracking Tesla&rsquo;s PIN to Drive: Smudge Attacks Using Restricted Morphological Openings&mdash;Leo Liang. <a href="../images/tesla-pin/Liang-Leo-Cracking-Teslas-PIN-to-Drive.pdf">Read the full preprint (PDF) →</a></figcaption>
+    </figure>
+
+    <section class="proj-section">
+      <h3 class="proj-h3">The Results</h3>
+
+      <p>Let's see it in action. Here is an annotated picture of a Tesla screen with 23 fingerprints:</p>
+
+      <figure class="proj-figure proj-figure--narrow-lg">
+        <img class="proj-img" src="../images/tesla-pin/Extraneous_App_SS.png" alt="Annotated touchscreen showing 23 numbered smudges">
+        <figcaption class="proj-caption">Picture of Tesla screen with 23 fingerprints.</figcaption>
+      </figure>
+
+      <p>After running the paper's algorithm on those 23 marked points, we obtain these results:</p>
+
+      <figure class="proj-figure proj-figure--narrow-lg">
+        <img class="proj-img" src="../images/tesla-pin/Extraneous_highlighted_terminal_output.png" alt="Experiment results showing the discarded smudges and candidate PINs">
+        <figcaption class="proj-caption">Results from running the algorithm on the 23 fingerprints. The true PIN '1069' can be seen amongst the candidate PINs. The three extraneous smudges (#3, 7, and 19) were also detected.</figcaption>
+      </figure>
+
+      <p>We can see that the results included the PIN '1069', which is precisely the true PIN that unlocks the car. The algorithm has also detected the extraneous smudges—i.e., smudges that are not attributed to a PIN entry.</p>
+    </section>
+
+    <section class="proj-section">
+      <h3 class="proj-h3">The Story</h3>
+
+      <p>This problem was inevitable the moment I got my first car, a 2023 Tesla Model 3 RWD with a white exterior and a black interior. I named it "Fishbowl" due to its large, untinted windows. While scouring YouTube and learning all of Fishbowl's features, one feature consistently came up: there is an additional PIN-to-Drive security feature that users can enable which requires a 4-digit PIN every time the car starts.</p>
+
+      <figure class="proj-figure proj-figure--narrow">
+        <img class="proj-img" src="../images/tesla-pin/tesla_keypad.jpeg" alt="The PIN-to-Drive keypad on a Tesla touchscreen">
+        <figcaption class="proj-caption">Picture of Tesla Keypad (credit to <a href="https://www.facebook.com/NotATeslaApp/photos/a-new-undocumented-feature-in-tesla-update-2025203if-you-use-the-pin-to-drive-fe/1010736427874938/">Facebook Post</a>)</figcaption>
+      </figure>
+
+      <p>And Tesla, being the avant-garde creators they are, gave the keypad a thoughtful addition&mdash;every time you start the car, the keypad moves. They did this so car thieves could not look at where fingerprint smudges accumulate, and from that, determine your PIN.</p>
+
+      <p>At first I thought this was genius. I mean, why has this not always been popular before (I hope I'm not just living under a rock)? And so, I carried this fascination forward as I enjoyed Fishbowl's instant acceleration and $0.35/kWh charging-price-at-midnight (which is roughly ~$2/gal in gas price for similar sized sedans).</p>
+
+      <p>But as weeks went on, it began to nag me. More&hellip; and <em>more</em>. It felt like everywhere I looked, people just took the moving-keypad as an omniscient feature that led to no further questioning. <em>Smart, yes, but unsolvable? Really? u n s o l v a b l e?</em></p>
+
+      <p>Soon the skepticism took over my mind.</p>
+
+      <p>It started as a glance as I drove to and from work. Then it turned into a prick as I ate dinner. Then finally it sharpened to a stab as I slept.</p>
+
+      <p>So finally, one day in early October, I picked up a pen and paper and started playing with ideas. The first thought involved overlapping shapes. I imagined my PIN as a polygon whose vertices were the individual keys. Since my PIN was fixed, the polygon was also fixed. Then, as the keypad moved around and smudges accumulated, I would just be overlapping this polygon with translated duplicates.</p>
+
+      <figure class="proj-figure proj-figure--narrow">
+        <img class="proj-img" src="../images/tesla-pin/Trapezoids.png" alt="Three translated copies of the same four-point shape">
+        <figcaption class="proj-caption">The first idea: all the entries share the same polygon.</figcaption>
+      </figure>
+
+      <p>Now I had a solid starting point. The question now needing an answer was: <em>Given a set of 2-dimensional points, can I find a polygon with at most 4 vertices (corresponding to the 4 digits), such that by creating duplicates and translating this polygon through space I can obtain exactly the original set?</em> This question revealed some important limitations of this model, because a PIN may only have two keys (e.g. "1122"), and thus the corresponding shape would just be a line. Or the PIN could just have one key (e.g. "1111"), and thus the corresponding shape would just be a point. Under this model, we're essentially just playing connect-the-dots and I found further questioning to be uninsightful and unproductive.</p>
+
+      <p>And so another idea was needed.</p>
+
+      <p>A key realization from the previous model was that it did not take advantage of the boundaries of the keypad. That is, we had additional information, and thus, in simple terms, not all shapes from connect-the-dots would be valid. But how could we show which were and which weren't?</p>
+
+      <p>After reading several papers about fitting small squares into a large square and about tile patterns, I kept hitting dead ends. Then I stumbled across an interesting <a href="https://www.youtube.com/watch?v=GRxrfOTyoOM">video on YouTube</a>. To summarize, the video gives an introduction to a few core concepts of Mathematical Morphology, a field of math that deals with analyzing geometric structure, in the context of Computer Vision. With some additional readings and AI summaries, I got a decent understanding of what a structuring element, erosion, dilation, and opening was.</p>
+
+      <p>It was then, while I was in Sacramento for my brother's baby shower, that the key idea struck me as I stared out my hotel room window: <em>the problem I wanted to solve was just a special case of a morphological opening.</em> More specifically, we could think about the observed smudges as the image A, and a candidate key to be structuring element B. Then, if we could show that a candidate key is the true key if and only if the opening of A by B results in the original A (in math lingo this is called "idempotence"), we will've cracked Tesla's PIN-to-Drive feature.</p>
+
+      <figure class="proj-figure proj-figure--narrow-lg">
+        <img class="proj-img" src="../images/tesla-pin/opening-diagram.png" alt="Diagram of a binary image A and structuring element B, the translations of B that fit inside A, and the resulting opening of A by B shown shaded">
+        <figcaption class="proj-caption">Credit: <a href="https://www.youtube.com/watch?v=GRxrfOTyoOM">Udacity&rsquo;s &ldquo;Opening&rdquo; on YouTube</a>.</figcaption>
+      </figure>
+
+      <p>And so, after an exciting three-month journey pretending to be Alice and wandering down this rabbit hole, I reached Wonderland. You can read the-found-Wonderland <a href="../images/tesla-pin/Liang-Leo-Cracking-Teslas-PIN-to-Drive.pdf">here</a>.</p>
+
+      <p>Now the rest of the story is just math jargon which I'm going to skip here, but a couple of key ideas introduced in my paper are a restricted opening, which is just a generalization of an opening, now with spatial restrictions; and epsilon-consistency, a term used to define what a valid candidate key is when we left the realm of perfectly exact points. The paper is structured in such a way that it shows the discovery process in chronological order. My goal was to walk the reader through how I reached the final algorithm, starting from a theoretical world and slowly molding it to the real world.</p>
+
+      <p>As of December 2026, Tesla has not put an attempt limit on the number of entries you can try before being locked out&mdash;an unusual practice. And thus, with this paper's result of reducing the search space by a factor of ~250 (originally at 10,000), an attacker using this method, in theory, will be able to crack the moving-keypad feature.</p>
+
+      <p>For a simple solution, I recommend implementing an attempt limit.</p>
+
+      <p>P.S. This paper does not change my views on Tesla. Fishbowl and I get along very well.</p>
+      
+      <p>P.P.S. My goal is to get this published on arXiv but need an endorsement. If you're a researcher and interested in this work, please reach out!</p>
+    </section>
+
+  </main>
+
+  <script src="../js/components.js" data-component="backtotop"></script>
+
+  <script src="../js/components.js" data-component="footer"></script>
+</body>
+</html>

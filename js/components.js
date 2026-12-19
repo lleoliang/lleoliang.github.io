@@ -16,38 +16,26 @@
    markup it writes lands in exactly that spot with no flash of
    missing content and no build step.
 
-   To add/remove/reorder a project, teaching collection, or music
-   page, edit the PROJECTS / TEACHINGS / MUSIC arrays below — every
-   page's nav dropdown picks it up automatically. A project with
-   `hidden: true` is skipped entirely (no markup emitted), which is
-   how "coming soon" placeholders stay off the nav without a
-   commented-out block to keep in sync.
+   This file is pure rendering logic — you should rarely need to
+   touch it. The actual project/teaching/music content (titles,
+   dates, descriptions) lives in js/site-data.js instead, which must
+   be loaded before this file (see the <script src="js/site-data.js">
+   line right above every data-component="head" include). Edit that
+   file to add/remove/reorder/describe a project — every page's nav
+   dropdown, and projects.html's Featured section and Project
+   Timeline, all read from that same SITE_DATA.PROJECTS list, so one
+   edit there shows up everywhere. A project with `hidden: true` is
+   skipped entirely (no markup emitted), which is how "coming soon"
+   placeholders stay off the nav without a commented-out block to
+   keep in sync.
 */
 
 (function () {
   "use strict";
 
-  var PROJECTS = [
-    { href: "projects/cvor.html", title: "Cross-View Object Registration (CVOR)", date: "January 2026 – Present" },
-    { href: "projects/claude-secretary.html", title: "Claude Secretary", date: "July 2026", hidden: true },
-    { href: "projects/dynamic-memory-for-claude.html", title: "Dynamic Memory for Claude", date: "May 2026 – Present" },
-    { href: "projects/price-matching.html", title: "Store Price-Matching Algorithm", date: "December 2025" },
-    { href: "projects/meme-stock-dl.html", title: "Meme Stock Surge Prediction", date: "October – December 2025" },
-    { href: "projects/simulation-calibration.html", title: "Simulation Calibration for Autonomous Vehicles", date: "June – August 2025" }
-  ];
-
-  var TEACHINGS = [
-    { href: "teachings/philosophy.html", title: "Teaching Philosophy" },
-    { href: "teachings/math-164-ta.html", title: "MATH 164 TA Materials" },
-    { href: "teachings/foundations-higher-math.html", title: "Foundations of Higher Math" },
-    { href: "teachings/algebra-i-aops.html", title: "Algebra I Supplements" },
-    { href: "teachings/course-design.html", title: "Course Design" }
-  ];
-
-  var MUSIC = [
-    { href: "music/performances.html", title: "Performances" },
-    { href: "music/compositions.html", title: "Compositions" }
-  ];
+  var PROJECTS = SITE_DATA.PROJECTS;
+  var TEACHINGS = SITE_DATA.TEACHINGS;
+  var MUSIC = SITE_DATA.MUSIC;
 
   function escapeHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -96,6 +84,7 @@
         '      <nav class="nav" aria-label="Primary">\n' +
         '        <div class="nav-main">\n' +
         '          <a href="' + aboutHref + '">About</a>\n' +
+        '          <a href="' + base + 'projects.html#featured">Featured</a>\n' +
         '          <div class="nav-item">\n' +
         '            <a href="' + base + 'projects.html">Projects</a>\n' +
         '            <ul class="nav-menu">\n' +
@@ -127,6 +116,75 @@
     backtotop: function () {
       var label = this.getAttribute("data-label") || "Top";
       return '<button id="backToTop" class="button back-to-top small" type="button" aria-label="Back to top">' + label + "</button>";
+    },
+
+    // Any projects/*.html detail page — renders that page's own tag line by
+    // looking up the matching PROJECTS entry (matched by filename), so a
+    // detail page's tl-sub can't drift from its Featured/timeline card.
+    "proj-sub": function () {
+      var file = location.pathname.split("/").pop();
+      var match = PROJECTS.filter(function (p) {
+        return p.href.split("/").pop() === file;
+      })[0];
+      return match ? '<p class="tl-sub">' + match.sub + "</p>" : "";
+    },
+
+    // Same lookup as proj-sub, but for the date line, so a detail page's
+    // tl-date can't drift from its Featured/timeline card either.
+    "proj-date": function () {
+      var file = location.pathname.split("/").pop();
+      var match = PROJECTS.filter(function (p) {
+        return p.href.split("/").pop() === file;
+      })[0];
+      return match ? '<p class="tl-date">' + match.date + "</p>" : "";
+    },
+
+    // projects.html only — renders the Featured .feat-card grid from
+    // every PROJECTS entry with `featured: true`, in array order.
+    "projects-featured": function () {
+      return PROJECTS
+        .filter(function (p) { return p.featured && !p.hidden; })
+        .map(function (p) {
+          return (
+            '<article class="feat-card">\n' +
+            '          <a class="feat-media" href="' + p.href + '" tabindex="-1" aria-hidden="true">\n' +
+            '            <img src="' + p.img + '" alt="" loading="lazy">\n' +
+            '          </a>\n' +
+            '          <div class="feat-body">\n' +
+            '            <div class="tl-date">' + escapeHtml(p.date) + "</div>\n" +
+            '            <h4 class="tl-title"><a href="' + p.href + '">' + escapeHtml(p.title) + "</a></h4>\n" +
+            '            <p class="tl-sub">' + p.sub + "</p>\n" +
+            '            <p class="tl-text">' + p.blurb + "</p>\n" +
+            '            <a class="tl-link" href="' + p.href + '">Read more →</a>\n' +
+            "          </div>\n" +
+            "        </article>"
+          );
+        })
+        .join("\n\n        ");
+    },
+
+    // projects.html only — renders the full .tl-item timeline from
+    // every non-hidden PROJECTS entry, in array order, alternating
+    // left/right starting with left.
+    "projects-timeline": function () {
+      return PROJECTS
+        .filter(function (p) { return !p.hidden; })
+        .map(function (p, i) {
+          var side = i % 2 === 0 ? "left" : "right";
+          return (
+            '<article class="tl-item ' + side + '">\n' +
+            '        <div class="tl-dot" aria-hidden="true"></div>\n' +
+            '        <div class="tl-card">\n' +
+            '          <div class="tl-date">' + escapeHtml(p.date) + "</div>\n" +
+            '          <h4 class="tl-title"><a href="' + p.href + '">' + escapeHtml(p.title) + "</a></h4>\n" +
+            '          <p class="tl-sub">' + p.sub + "</p>\n" +
+            '          <p class="tl-text">' + p.blurb + "</p>\n" +
+            '          <a class="tl-link" href="' + p.href + '">Read more →</a>\n' +
+            "        </div>\n" +
+            "      </article>"
+          );
+        })
+        .join("\n\n      ");
     },
 
     footer: function (base) {

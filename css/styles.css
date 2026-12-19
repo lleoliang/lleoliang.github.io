@@ -632,3 +632,13 @@ section{
   .project{ grid-template-columns: 1fr; }
   .wrapper{ padding: 38px 18px; }
 }
+
+/* Five nav tabs (About/Featured/Projects/Teachings/Music) at the earlier
+   1.15rem size wrap onto a second line on an iPhone-width screen — shrink
+   text and gaps just enough to keep them on one row. Placed after the
+   unguarded ".nav-main a" rule above so it wins the cascade despite equal
+   selector specificity. */
+@media (max-width: 700px){
+  .nav-main{ gap: 5px; }
+  .nav-main a{ font-size: 0.8rem; }
+}
